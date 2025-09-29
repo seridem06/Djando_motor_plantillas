@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1 class="my-4">{{ categoria.nombre }}</h1>
+
+    <div class="row">
+        {% for producto in productos %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100">
+                <a href="{% url 'tienda:producto' producto.id %}">
+                    {% if producto.imagen %}
+                    <img class="card-img-top" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                    {% else %}
+                    <img class="card-img-top" src="{% static 'img/placeholder.png' %}" alt="Imagen no disponible">
+                    {% endif %}
+                </a>
+                <div class="card-body">
+                    <h4 class="card-title">
+                        <a href="{% url 'tienda:producto' producto.id %}">{{ producto.nombre }}</a>
+                    </h4>
+                    <h5>S/ {{ producto.precio }}</h5>
+                    <p class="card-text">Categoría: {{ producto.categoria.nombre }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
